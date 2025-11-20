@@ -2,7 +2,7 @@
 
 O **Pet Haven** é um projeto acadêmico que materializa a plataforma digital de um Pet Shop moderno, seguro e acolhedor. Agora em desenvolvimento da Fase 2 do projeto, o foco é em entregar uma interface intuitiva e funcionalidades essenciais para a operação de um e-commerce de sucesso.
 
-💡 Tecnologias Fundamentais
+##💡 Tecnologias Fundamentais
 
 Este projeto foi construído utilizando as bases do desenvolvimento web:
 
