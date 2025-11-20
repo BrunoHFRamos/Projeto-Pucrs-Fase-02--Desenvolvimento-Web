@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Agendamento Confirmado - Pet Haven</title>
+    <!-- Ícone da aba do navegador (Favicon) -->
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho da página, contendo a barra de navegação -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                    <img src="images/logo.png" alt="Logo Pet Haven" id="logo-navbar">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#produtos">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#servicos">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agendamento.html">Agendamento</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-5 pt-5">
+        <div class="py-5 text-center">
+            <h1 class="display-4 text-success">✅ Agendamento Confirmado!</h1>
+            <p class="lead">Obrigado por agendar conosco. Abaixo está o resumo do seu agendamento.</p>
+        </div>
+
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="my-0">Resumo do Agendamento</h4>
+                    </div>
+                    <div class="card-body" id="resumo-agendamento">
+                        <!-- O resumo será inserido aqui pelo JavaScript -->
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="index.html" class="btn btn-primary">Voltar para a Página Inicial</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer class="mt-5">
+        <div class="container">
+            <hr>
+            <p>Pet Haven &copy; 2025. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Este script lê os dados da URL e os exibe na página.
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const resumoDiv = document.getElementById('resumo-agendamento');
+
+            // Formata a data para o padrão brasileiro
+            const dataAgendamento = params.get('dataAgendamento');
+            let dataFormatada = 'Não informado';
+            if (dataAgendamento) {
+                const [ano, mes, dia] = dataAgendamento.split('-');
+                dataFormatada = `${dia}/${mes}/${ano}`;
+            }
+
+            const frete = parseFloat(params.get('frete') || 0);
+            const total = parseFloat(params.get('total') || 0);
+
+            resumoDiv.innerHTML = `
+                <p><strong>Nome do Cliente:</strong> ${params.get('nomeCliente') || 'Não informado'}</p>
+                <p><strong>Nome do Pet:</strong> ${params.get('nomePet') || 'Não informado'}</p>
+                <hr>
+                <p><strong>Data:</strong> ${dataFormatada}</p>
+                <p><strong>Horário:</strong> ${params.get('horaAgendamento') || 'Não informado'}</p>
+                <p><strong>Serviços Selecionados:</strong> ${params.get('servicos') || 'Nenhum selecionado'}</p>
+                <p><strong>Método de Entrega:</strong> ${params.get('metodo') === 'telebusca' ? 'Tele-Busca' : 'Entrega no Local'}</p>
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <p>Taxa de Tele-Busca:</p>
+                    <p><strong>R$ ${frete.toFixed(2).replace('.', ',')}</strong></p>
+                </div>
+                <div class="d-flex justify-content-between fs-4">
+                    <p><strong>Total a Pagar:</strong></p>
+                    <p><strong>R$ ${total.toFixed(2).replace('.', ',')}</strong></p>
+                </div>
+                <hr>
+                <p class="text-muted small mt-3">Uma confirmação também foi enviada para o e-mail: <strong>${params.get('emailCliente') || 'não informado'}</strong>.</p>
+            `;
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

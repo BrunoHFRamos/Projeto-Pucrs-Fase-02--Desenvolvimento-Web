@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* 1. AJUSTES GLOBAIS E TIPOGRAFIA */
+
+:root {
+    --cor-primaria: #2c3e50;       /* Azul escuro mais sóbrio */
+    --cor-secundaria: #28a745;     /* Verde para ações */
+    --cor-destaque: #f39c12;       /* Laranja/Amarelo para botões de destaque */
+    --cor-fundo: #fdfdfd;          /* Fundo quase branco, mais suave */
+    --cor-texto: #343a40;          /* Cor de texto principal */
+    --cor-borda-suave: #e9ecef;    /* Cor para bordas e divisórias */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding-top: 70px; /* Aumenta o espaço para a navbar um pouco maior */
+}
+
+/* Títulos de Seção */
+.section-title {
+    margin-bottom: 4rem;
+}
+.section-title h2 {
+    font-weight: 700;
+    color: var(--cor-primaria);
+    position: relative;
+    padding-bottom: 15px;
+}
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--cor-destaque);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+/* 2. ESTILIZAÇÃO DO CABEÇALHO E NAVEGAÇÃO */
+.navbar {
+    background-color: var(--cor-primaria) !important; /* Cor de fundo da navbar, sobrescrevendo Bootstrap */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil para dar profundidade */ 
+}
+
+/* Estilo para o texto da marca e links de navegação */
+.navbar .nav-link {
+    color: rgb(255, 255, 255) !important; /* Cor do texto branca, sobrescrevendo Bootstrap */
+}
+
+/* container da marca (logo + texto) */
+.navbar-brand {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente a logo e o texto */
+    color: rgb(255, 255, 255) !important;
+}
+
+
+/* Estilo para a imagem do logo na navbar */
+#logo-navbar {
+    height: 50px; /* Altura fixa do logo */
+    width: auto; /* Largura automática para manter proporção */
+    margin-right: 10px; /* Espaçamento à direita do logo */
+}
+
+/* Estilo para o H1 dentro da navbar para que ele se pareça com o texto da marca */
+.navbar-brand h1 {
+    font-size: 1.75rem; /* Tamanho da fonte para o nome da empresa */
+    margin-bottom: 0; /* Remove a margem inferior padrão do h1 */
+    font-weight: 500; /* Ajusta o peso da fonte */
+}
+
+/* Efeitos de transição para links de navegação */
+.nav-link {
+    transition: color 0.3s ease;
+}
+.nav-link.btn {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/*3. ESTILIZAÇÃO DOS CARDS E CARROSSEL*/
+
+.carousel-item img {
+    height: 400px; /* Altura fixa para o carrossel */
+    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+    width: 100%; /* Garante que a imagem preencha a largura total */
+}
+
+.card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-radius: 15px;
+    border: 1px solid var(--cor-borda-suave);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+    height: 200px; /* Altura fixa para TODAS as imagens dos cards */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer, cortando o excesso */
+    width: 100%; /* Garante que a imagem ocupe 100% da largura do card */
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+/*4. ESTILIZAÇÃO DO RODAPÉ E FORMULÁRIO */
+
+footer {
+    background-color: var(--cor-texto); 
+    color: var(--cor-fundo); 
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+#data-hora {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 5px;
+}
+
+/* Estilização para o agrupamento Fieldset/Legend do formulário */
+fieldset {
+    border: 1px solid #dee2e6 !important;
+    padding: 1.5rem !important;
+}
+
+legend {
+    font-size: 1.25em;
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+
+/* 5. ESTILIZAÇÃO DO CAROUSEL CAPTION (LEGENDA) */
+.carousel-caption {
+    color: var(--cor-texto) !important; /* Cor do texto da legenda */
+    background-color: rgba(255, 255, 255, 0.85); /* Fundo branco semi-transparente para melhor contraste */
+    padding: 20px; /* Espaçamento interno */
+    border-radius: 10px; /* Bordas arredondadas */
+    bottom: 20px; /* Posição a partir da parte inferior */
+    left: 50%; /* Centraliza horizontalmente */
+    transform: translateX(-50%); /* Ajuste para centralização perfeita */
+    width: 85%; /* Largura da legenda */
+}
+
+/* Ajuste da largura da legenda do carrossel para telas maiores */
+@media (min-width: 768px) {
+    .carousel-caption {
+        width: 70%; /* Aumenta a largura em telas maiores */
+    }
+}
+
+/* Garante que os títulos dentro da legenda também sejam escuros */
+.carousel-caption h1,
+.carousel-caption p {
+    color: var(--cor-texto) !important; /* Cor do texto para títulos e parágrafos na legenda */
+}
+
+/* Ajuste para o botão */
+.carousel-caption .btn {
+    margin-top: 10px;
+}
